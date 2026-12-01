@@ -1,0 +1,42 @@
+{
+  "controller": "8BitDo Pro 3",
+  "capture_time_local": "2026-08-27T20:46:03-07:00",
+  "input_order": [
+    "L3",
+    "L2",
+    "L1",
+    "R3",
+    "R2",
+    "R1",
+    "Face Up",
+    "Face Right",
+    "Face Down",
+    "Face Left",
+    "Select",
+    "Start",
+    "Rear Paddle Left",
+    "Rear Paddle Right",
+    "L4",
+    "R4"
+  ],
+  "unity_zero_based_button_indices": [13, 8, 6, 14, 9, 7, 3, 0, 1, 4, 10, 11, 5, 2, 16, 17],
+  "config_one_based_source_buttons": {
+    "L3": 14,
+    "L2": 9,
+    "L1": 7,
+    "R3": 15,
+    "R2": 10,
+    "R1": 8,
+    "Face Up": 4,
+    "Face Right": 1,
+    "Face Down": 2,
+    "Face Left": 5,
+    "Select": 11,
+    "Start": 12,
+    "Rear Paddle Left": 6,
+    "Rear Paddle Right": 3,
+    "L4": 17,
+    "R4": 18
+  },
+  "notes": "D-pad was intentionally skipped. Values were captured inside Unity 2018.4.30f1, not inferred from raw HID reports."
+}

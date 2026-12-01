@@ -1,0 +1,128 @@
+{
+  "controllers": {
+    "pro3": {
+      "display_name": "8BitDo Pro 3",
+      "name_regex": "^8BitDo Pro 3(?: +8BitDo Pro 3)?$",
+      "vendor_id": 11720,
+      "product_id": 24585,
+      "unity_fallback": {
+        "axes": {
+          "Left Stick X": {
+            "source_axis": 1,
+            "invert": false
+          },
+          "Left Stick Y": {
+            "source_axis": 2,
+            "invert": true
+          },
+          "Right Stick X": {
+            "source_axis": 3,
+            "invert": false
+          },
+          "Right Stick Y": {
+            "source_axis": 4,
+            "invert": true
+          }
+        },
+        "face_buttons": {
+          "South / Xbox A": 2,
+          "East / Xbox B": 1,
+          "West / Xbox X": 4,
+          "North / Xbox Y": 5
+        },
+        "buttons": {
+          "Left Bumper": 7,
+          "Left Trigger": 9,
+          "Right Bumper": 8,
+          "Right Trigger": 10,
+          "View / Select": 11,
+          "Menu / Start": 12,
+          "Left Stick Click": 13,
+          "Right Stick Click": 14
+        },
+        "dpad": {
+          "Up": {
+            "source_axis": 6,
+            "pole": "negative"
+          },
+          "Right": {
+            "source_axis": 5,
+            "pole": "positive"
+          },
+          "Down": {
+            "source_axis": 6,
+            "pole": "positive"
+          },
+          "Left": {
+            "source_axis": 5,
+            "pole": "negative"
+          }
+        }
+      }
+    },
+    "ultimate2": {
+      "display_name": "8BitDo Ultimate 2 Wireless",
+      "name_regex": "^8BitDo Ultimate 2 Wireless(?: +8BitDo Ultimate 2 Wireless)?$",
+      "vendor_id": 11720,
+      "product_id": 24594,
+      "unity_fallback": {
+        "axes": {
+          "Left Stick X": {
+            "source_axis": 1,
+            "invert": false
+          },
+          "Left Stick Y": {
+            "source_axis": 2,
+            "invert": true
+          },
+          "Right Stick X": {
+            "source_axis": 3,
+            "invert": false
+          },
+          "Right Stick Y": {
+            "source_axis": 4,
+            "invert": true
+          }
+        },
+        "face_buttons": {
+          "South / Xbox A": 1,
+          "East / Xbox B": 2,
+          "West / Xbox X": 5,
+          "North / Xbox Y": 4
+        },
+        "buttons": {
+          "Left Bumper": 7,
+          "Left Trigger": 9,
+          "Right Bumper": 8,
+          "Right Trigger": 10,
+          "View / Select": 11,
+          "Menu / Start": 12,
+          "Left Stick Click": 13,
+          "Right Stick Click": 14
+        },
+        "dpad": {
+          "Up": {
+            "source_axis": 6,
+            "pole": "negative"
+          },
+          "Right": {
+            "source_axis": 5,
+            "pole": "positive"
+          },
+          "Down": {
+            "source_axis": 5,
+            "pole": "negative"
+          },
+          "Left": {
+            "source_axis": 6,
+            "pole": "positive"
+          }
+        }
+      }
+    }
+  },
+  "controller_profile": {
+    "name": "8BitdoNES30Pro",
+    "guid": "84054a74-6b31-4342-9286-67f2ca931127"
+  }
+}

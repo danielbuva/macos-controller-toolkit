@@ -1,0 +1,44 @@
+{
+  "id": "cuphead",
+  "title": "Cuphead",
+  "steam_appid": "268910",
+  "install_dir": "Cuphead",
+  "build_id": "20241530",
+  "version": "1.3.4 · Steam build 20241530 · Unity 2017.4.9f1",
+  "framework": "Rewired with Unity's macOS joystick backend",
+  "availability": "available",
+  "verification": "automatically verified",
+  "scope": [
+    "Add two controller profiles to resources.assets and register each under its own identifier in the hardware database.",
+    "Set Rewired to use Unity input and assign one controller per player. Preserve the bytes of every shipped hardware profile."
+  ],
+  "limitations": [
+    "Bluetooth profiles for 8BitDo Pro 3 and Ultimate 2 Wireless only. Connect both controllers before launching for local co-op.",
+    "Disable Steam Input for this game in Steam Properties. The legacy setup used the raw SDL input route. If Steam exposes a virtual controller, the game may see a different device name.",
+    "The additive profiles have passed file and mapping checks. Player 2 joining, prompt ordering, and physical gameplay on this release still require testing.",
+    "The game's original macOS resource seal covers resources.assets. If macOS refuses to launch the patched game, restore verified originals."
+  ],
+  "originals": {
+    "Cuphead.app/Contents/Resources/Data/resources.assets": "1afe5e6abfea9e2575f2714fc9ac3908ed933ecc0f213b1bbd5fc5e03fe6e15e"
+  },
+  "outputs": {
+    "Cuphead.app/Contents/Resources/Data/resources.assets": "37d77f01196469f036fe8d385549cbb4ab147dace3fae69d2b300de1df616d90"
+  },
+  "evidence": {
+    "source_depot": "268912",
+    "depot_manifest": "8936126933278923535",
+    "tested_host": "macOS 26.6.2 arm64, Python 3.14.8, UnityPy 1.25.2, TypeTreeGeneratorAPI 0.0.10",
+    "changed_objects": [
+      1185,
+      1533
+    ],
+    "added_objects": [
+      1745,
+      1746
+    ],
+    "method": "Two independent temporary builds from the same retained original. Its content digest matched the local Steam depot manifest. Compared original object payloads and decoded staged records in both builds."
+  },
+  "legacy_outputs": {
+    "Cuphead.app/Contents/Resources/Data/resources.assets": "2e0d44a601171901c067bf60c49c6ffc325e69fb39761a34279cf06f23a7317e"
+  }
+}

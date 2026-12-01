@@ -1,0 +1,140 @@
+{
+  "players": {
+    "player_1_controller": "pro3",
+    "player_2_controller": "ultimate2"
+  },
+  "controllers": {
+    "pro3": {
+      "display_name": "8BitDo Pro 3",
+      "vendor_id": 11720,
+      "product_id": 24585,
+      "mapping": {
+        "axes": {
+          "Move Horizontal": {
+            "source_axis": 1,
+            "invert": false
+          },
+          "Move Vertical": {
+            "source_axis": 2,
+            "invert": true
+          },
+          "Camera Horizontal": {
+            "source_axis": 3,
+            "invert": false
+          },
+          "Camera Vertical": {
+            "source_axis": 4,
+            "invert": true
+          },
+          "Minigame Horizontal": {
+            "source_axis": 7,
+            "invert": false
+          },
+          "Minigame Vertical": {
+            "source_axis": 8,
+            "invert": true
+          }
+        },
+        "buttons": {
+          "Use / Confirm (South)": 2,
+          "Cancel / Back (East)": 1,
+          "Hack (West)": 5,
+          "Skill (North)": 4,
+          "Fast Travel Right / Right Bumper": 8,
+          "Fast Travel Left / Left Bumper": 7,
+          "Run / Right Trigger": 10,
+          "Dialog / Left Trigger": 9,
+          "Menu / Pause / Start": 12,
+          "Help / View / Select": 11,
+          "Help Right / Right Bumper": 8,
+          "Help Left / Left Bumper": 7,
+          "Delete / North": 4
+        },
+        "dpad": {
+          "Minigame Up": {
+            "source_axis": 6,
+            "pole": "negative"
+          },
+          "Minigame Down": {
+            "source_axis": 6,
+            "pole": "positive"
+          },
+          "Minigame Left": {
+            "source_axis": 5,
+            "pole": "negative"
+          },
+          "Minigame Right": {
+            "source_axis": 5,
+            "pole": "positive"
+          }
+        }
+      }
+    },
+    "ultimate2": {
+      "display_name": "8BitDo Ultimate 2 Wireless",
+      "vendor_id": 11720,
+      "product_id": 24594,
+      "mapping": {
+        "axes": {
+          "Move Horizontal": {
+            "source_axis": 1,
+            "invert": false
+          },
+          "Move Vertical": {
+            "source_axis": 2,
+            "invert": true
+          },
+          "Camera Horizontal": {
+            "source_axis": 3,
+            "invert": false
+          },
+          "Camera Vertical": {
+            "source_axis": 4,
+            "invert": true
+          },
+          "Minigame Horizontal": {
+            "source_axis": 7,
+            "invert": false
+          },
+          "Minigame Vertical": {
+            "source_axis": 8,
+            "invert": true
+          }
+        },
+        "buttons": {
+          "Use / Confirm (South)": 1,
+          "Cancel / Back (East)": 2,
+          "Hack (West)": 4,
+          "Skill (North)": 5,
+          "Fast Travel Right / Right Bumper": 8,
+          "Fast Travel Left / Left Bumper": 7,
+          "Run / Right Trigger": 10,
+          "Dialog / Left Trigger": 9,
+          "Menu / Pause / Start": 12,
+          "Help / View / Select": 11,
+          "Help Right / Right Bumper": 8,
+          "Help Left / Left Bumper": 7,
+          "Delete / North": 5
+        },
+        "dpad": {
+          "Minigame Up": {
+            "source_axis": 6,
+            "pole": "negative"
+          },
+          "Minigame Down": {
+            "source_axis": 6,
+            "pole": "positive"
+          },
+          "Minigame Left": {
+            "source_axis": 5,
+            "pole": "negative"
+          },
+          "Minigame Right": {
+            "source_axis": 5,
+            "pole": "positive"
+          }
+        }
+      }
+    }
+  }
+}

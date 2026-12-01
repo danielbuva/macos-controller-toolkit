@@ -1,0 +1,21 @@
+{
+  "id": "cult",
+  "title": "Cult of the Lamb",
+  "steam_appid": "1313140",
+  "install_dir": "Cult of the Lamb",
+  "build_id": "25223484",
+  "version": "1.5.26.1056 (inspected, installation unavailable)",
+  "framework": "Rewired SDL2 on Unity 2022.3.62f2",
+  "availability": "research",
+  "verification": "unsupported",
+  "scope": [
+    "Historical recipe mapped two SDL device identities, selected the Rewired backend, and corrected two controller ownership branches.",
+    "The original integration also used a per-process launcher and a local SDL compatibility runtime."
+  ],
+  "limitations": [
+    "A Steam update can leave the original launcher's sidecar beside a newer game executable. The old installer selected the stale executable in this state.",
+    "This build requires a clean, version-matched launcher and SDL runtime test plus two-controller gameplay acceptance before installation can open."
+  ],
+  "originals": {},
+  "outputs": {}
+}

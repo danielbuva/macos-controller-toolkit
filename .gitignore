@@ -1,0 +1,20 @@
+# Local game builds, private input and rollback state
+.vendor/
+backups/
+build/
+dist/
+state/
+*.assets
+*.dll
+*.exe
+*.dylib
+*.acf
+*.vdf
+*.app/
+reports/latest-build.json
+# Development environments
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.DS_Store

@@ -1,0 +1,37 @@
+{
+	"schema_version": 2,
+	"controllers": {
+		"pro3": {
+			"name_regex": ".*8BitDo Pro 3.*",
+			"vendor_id": 11720,
+			"product_id": 24585,
+			"actions": {
+				"Advance": 2,
+				"Cancel": 1,
+				"Toggle": 4,
+				"Retry": 3,
+				"Swap": [7, 9],
+				"Fire": [8, 10],
+				"Select": 11,
+				"Menu": 12,
+				"Revive": [13, 14]
+			}
+		},
+		"ultimate2": {
+			"name_regex": ".*8BitDo Ultimate 2.*",
+			"vendor_id": 11720,
+			"product_id": 24594,
+			"actions": {
+				"Advance": 1,
+				"Cancel": 2,
+				"Toggle": 3,
+				"Retry": 4,
+				"Swap": [7, 9],
+				"Fire": [8, 10],
+				"Select": 11,
+				"Menu": 12,
+				"Revive": [13, 14]
+			}
+		}
+	}
+}

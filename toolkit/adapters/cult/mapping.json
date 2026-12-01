@@ -1,0 +1,144 @@
+{
+  "controller_profile": {
+    "name": "8BitdoSN30Pro",
+    "guid": "6d33fb97-9b0b-4100-a015-668acb50eeeb"
+  },
+  "controllers": {
+    "pro3": {
+      "display_name": "8BitDo Pro 3",
+      "name_regex": ".*8BitDo Pro 3.*",
+      "vendor_id": 11720,
+      "product_id": 24585,
+      "sdl2_guid": "0300546cc82d00000960000000010000",
+      "sdl2_face_buttons": {
+        "A": 1,
+        "B": 0,
+        "X": 3,
+        "Y": 2
+      },
+      "unity_fallback": {
+        "axes": {
+          "Left Stick X": {
+            "source_axis": 1,
+            "invert": false
+          },
+          "Left Stick Y": {
+            "source_axis": 2,
+            "invert": true
+          },
+          "Right Stick X": {
+            "source_axis": 3,
+            "invert": false
+          },
+          "Right Stick Y": {
+            "source_axis": 4,
+            "invert": true
+          }
+        },
+        "buttons": {
+          "B": 2,
+          "A": 1,
+          "Y": 4,
+          "X": 5,
+          "L1": 7,
+          "L2": 9,
+          "R1": 8,
+          "R2": 10,
+          "Select": 11,
+          "Start": 12,
+          "Left Stick Button": 13,
+          "Right Stick Button": 14
+        },
+        "dpad": {
+          "D-Pad Up": {
+            "source_axis": 8,
+            "pole": "negative"
+          },
+          "D-Pad Right": {
+            "source_axis": 7,
+            "pole": "positive"
+          },
+          "D-Pad Down": {
+            "source_axis": 8,
+            "pole": "positive"
+          },
+          "D-Pad Left": {
+            "source_axis": 7,
+            "pole": "negative"
+          }
+        }
+      }
+    },
+    "ultimate2": {
+      "display_name": "8BitDo Ultimate 2 Wireless",
+      "name_regex": ".*8BitDo Ultimate 2.*",
+      "vendor_id": 11720,
+      "product_id": 24594,
+      "sdl2_guid": "03006042c82d00001260000001000000",
+      "sdl2_face_buttons": {
+        "A": 0,
+        "B": 1,
+        "X": 2,
+        "Y": 3
+      },
+      "unity_fallback": {
+        "axes": {
+          "Left Stick X": {
+            "source_axis": 1,
+            "invert": false
+          },
+          "Left Stick Y": {
+            "source_axis": 2,
+            "invert": true
+          },
+          "Right Stick X": {
+            "source_axis": 3,
+            "invert": false
+          },
+          "Right Stick Y": {
+            "source_axis": 4,
+            "invert": true
+          }
+        },
+        "buttons": {
+          "B": 1,
+          "A": 2,
+          "Y": 5,
+          "X": 4,
+          "L1": 7,
+          "L2": 9,
+          "R1": 8,
+          "R2": 10,
+          "Select": 11,
+          "Start": 12,
+          "Left Stick Button": 13,
+          "Right Stick Button": 14
+        },
+        "dpad": {
+          "D-Pad Up": {
+            "source_axis": 8,
+            "pole": "negative"
+          },
+          "D-Pad Right": {
+            "source_axis": 7,
+            "pole": "positive"
+          },
+          "D-Pad Down": {
+            "source_axis": 8,
+            "pole": "positive"
+          },
+          "D-Pad Left": {
+            "source_axis": 7,
+            "pole": "negative"
+          }
+        }
+      }
+    }
+  },
+  "rewired": {
+    "macos_backend": "sdl2",
+    "steam_controller_support": false,
+    "apple_game_controller": false,
+    "reassign_joystick_to_previous_owner_on_reconnect": false
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "hacktag",
+  "title": "Hacktag",
+  "steam_appid": "622770",
+  "install_dir": "Hacktag",
+  "build_id": "14962835",
+  "version": "Steam build 14962835 (Unity 2018.4.30f1)",
+  "framework": "Unity Input Manager and managed input wrappers",
+  "scope": [
+    "Rebuild player-specific action bindings in the InputManager and the runtime Inputs JSON TextAsset.",
+    "Route five axis and button readers on each of InputInterface and XInputInterface directly to the corresponding UnityEngine.Input method."
+  ],
+  "limitations": [
+    "Requires the identified macOS Steam build and the configured Bluetooth identities.",
+    "The mapping assigns Pro 3 to Player 1 and Ultimate 2 Wireless to Player 2. Unity joystick ordering and per-game Steam Input settings can affect behavior.",
+    "Hardware captures document input numbering. Full two-player gameplay acceptance of this release is pending."
+  ],
+  "originals": {
+    "Hacktag.app/Contents/Resources/Data/globalgamemanagers": "9dd009d8286849f74276ef549f489b77f0b36d40aa969be8d6006d84cbd88dc5",
+    "Hacktag.app/Contents/Resources/Data/resources.assets": "8024d88158e09ec7a325234743710e9594ea49ba7c57e7118dc95b6c90be7d24",
+    "Hacktag.app/Contents/Resources/Data/Managed/Assembly-CSharp.dll": "2c335a719f28a231f31bd2ea5adf0333db556acf42cc944a3f3b06f7269c4b6b"
+  },
+  "outputs": {
+    "Hacktag.app/Contents/Resources/Data/globalgamemanagers": "b7d6e47a741a74be64957094ca7aab1192ff7bf38808971931d0e864841b80c0",
+    "Hacktag.app/Contents/Resources/Data/resources.assets": "88c145f6ddf067240e2ea746a69e3ab5047cb2750a7147eb442c40f8b23b456c",
+    "Hacktag.app/Contents/Resources/Data/Managed/Assembly-CSharp.dll": "1b8a5ced5d9b03f9daf5fcfa768eeb569d124cc6ea9585962ef34a481f0e624a"
+  }
+}

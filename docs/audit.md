@@ -1,0 +1,47 @@
+# Source and compatibility audit
+
+The starting point was five macOS Steam patch projects and two Bluetooth product identities. A patch directory, a hardware report and a completed gameplay run answer different questions. The [physical acceptance record](acceptance.md) describes what the available evidence covers. Use the current compatibility catalog to determine which adapters can install.
+
+## Inventory
+
+On 1 December 2026 an authenticated inventory of repositories owned by `danielbuva` found one macOS game-controller patch repository, `hacktag-macos-8bitdo-patch`. Four companion projects were local directories with source, configuration and build records. They had no individual Git repository or remote in the audited directory. The public Android aspect-ratio patches, home-automation controllers and WebGL character-controller project serve different purposes.
+
+| Source project | Installed Steam build during inspection | Implementation and prior evidence |
+| --- | --- | --- |
+| Hacktag | 622770 / 14962835 | Unity 2018.4.30f1. The original builder updates InputManager object 2, the runtime Inputs JSON object 240 and ten managed reader prologues. The committed Pro 3 captures include an ordered button sequence and an in-Unity D-pad axis test. |
+| Assault Android Cactus | 250110 / 3789944 | Rewired over Unity. The generator modifies the controller map at path ID 7688 and the input backend at 8066 inside one shared asset. Its final configuration records separate face-button assignments and binds Fire and Swap to both bumpers and triggers. The local build report lists these two objects. |
+| Cuphead | 268910 / 20241530 | Game 1.3.4, Unity 2017.4.9. The legacy builder changes up to three objects in one resources file. A separate profile GUID addresses a two-player ownership collision. The historical source uses slots 1188, 1208 and 1533. |
+| Streets of Rogue | 512900 / 19266903 | Unity 2022.3.60f1 with Rewired. One hardware profile (48446) and one level input-manager object (19614). An earlier report exercised the Pro 3 through the tutorial and shop. The final configuration selects the native macOS backend plus Apple Game Controller for distinct local-player endpoints. |
+| Cult of the Lamb | 1313140 / 25223484 | Earlier Unity 2022.3.62f2 build report. Two Rewired objects, two managed branch operands, SDL2, a native launcher and the original executable under another name. The installed game bundle identifies itself as 1.5.26.1056. Its current core files differ from the historical patch evidence. |
+
+Here a Steam identifier pair is app ID / build ID observed in the local library. A game update may retain an app ID, package version or object path. These observations alone cannot authorize installation.
+
+## What the source revealed
+
+**Hacktag.** An ordered raw-input capture associates controller controls with HID usages. A second capture inside Unity establishes the engine's own numbering, including D-pad axes 5 and 6. The game has two action tables with different field names. The same mapping function writes both. The managed implementation routes five readers on each of `InputInterface` and `XInputInterface` to Unity's named input methods. Delegating only to the base class would still consult the game's stale controller database. The source explains why a correct-looking InputManager can leave the right bumper triggering Pause. The optional historical GUI logging mode has a separate code footprint. Document ordinary controller patch boundaries with diagnostics disabled. [Pro 3 Unity button capture](evidence/pro3-unity-buttons-20260827.json) · [Pro 3 D-pad capture](evidence/pro3-unity-dpad-axes-20260827.json)
+
+**Assault Android Cactus.** The generator keeps distinct per-model action assignments, selects the Unity backend, and stores results inside a single game asset. Prior experimental SDL links and native-backend builds are separate from the final procedure. The first retained backup is labeled original in the legacy manifest, but the backup is 27,632,024 bytes and the installed build's depot lists 27,632,056 bytes. Restoring a hash-matching backup proves a round trip to those bytes. Its label alone cannot establish a vendor baseline.
+
+**Cuphead.** The source compares the complete Unity object inventory and permits edits to two hardware-profile slots and a manager. In the pristine asset, slot 1208 contains the Elecom JC-U3312S profile. The old builder replaces this profile with the Ultimate 2 profile, preserving the object's links to its script and game object. It also changes matching on the NES30 Pro profile. A compatibility preview must account for effects on other controllers. One path ID in the latest report reflects a rebuild on top of a previous patch, while the permitted set is three. The D-pad uses axes 5 and 6. The old launcher also selects a user-wide backend and edits Steam preferences.
+
+**Streets of Rogue.** The original troubleshooting report records Unity fallback, distinct saved player IDs, and successful Pro 3 menu/tutorial/shop input. Later testing reported that a physical input could drive both players on the fallback path. Distinct saved IDs by themselves did not establish independent movement. The final source and latest build report select the native backend with Apple Game Controller. Historical documentation also records a first-menu initialization issue and a Nintendo-style glyph that can label the physical Interact button incorrectly. The original-state pointer names a missing backup directory. The surviving previous-state backup already contains modified data. The legacy launch helper can edit per-game Steam preferences and optionally reset assignment data and game settings.
+
+**Cult of the Lamb.** The old workflow uses separate SDL device GUIDs and filters virtual duplicates in a process-local native launcher. The two managed changes address one-player controller allocation during solo play and stale device counts after disconnect. The builder validates the relevant instructions and compares all assembly bytes, allowing a changed operand byte in each of two short branches. It also compiles a launcher and locates a local SDL runtime. The installer can change the user's backend, restart processes and alter Steam settings. A safe port needs independently validated prerequisites for each role. A local SDL file and an executable left over beside the updated installed game illustrate why an application bundle cannot be classified from its directory name.
+
+## Origin and verification method
+
+The source review inspected the final mapping configurations, build and install routines, restore paths, and local reports. Historical paths below identify the source package. Generated assets and historical backups stay private.
+
+| Historical directory | Evidence entry points |
+| --- | --- |
+| `hacktag_macos_8bitdo_patch` and the Hacktag Git repository | `tools/hacktag_patch.py`, `reports/pro3-unity-*.json`, original and latest manifests |
+| `aac_macos_8bitdo_controller_bind_update` | `tools/create_modern_8bitdo_asset.py`, `config/controller-mappings.json`, `reports/modern-8bitdo-rapid-test.json` |
+| `cuphead_macos_8bitdo_patch` | `tools/cuphead_patch.py`, `config/controller-mappings.json`, `reports/latest-build.json` |
+| `streets_of_rogue_macos_8bitdo_patch` | `tools/build_patch.py`, `tools/patch_core.py`, `tools/apply_and_launch.py`, `reports/PATCH_REPORT.md`, `reports/latest-build.json` |
+| `cult_of_the_lamb_macos_8bitdo_patch` | `tools/cult_patch.py`, `tools/cult_controller_launcher.c`, `tests/test_config.py`, `reports/latest-build.json` |
+
+The local audit compared the bytes in the Steam directory and retained backups with the corresponding filename, file size and content SHA-1 in the cached Steam depot manifest, then computed SHA-256 on matching candidates. The Hacktag originals matched depots 622772 and 622776. The original Cuphead resource file matched depot 268912. Historical Cactus and Streets backups in the audited source directories did not match all required original files from depots 250112 and 512902. The current Cult core files matched depot 1313142 and differed from the final historical build report. These checks establish provenance of the sampled files. Hardware acceptance needs a person pressing controls in the game.
+
+The unified Cuphead adapter resolves the historical donor issue by appending two new hardware profiles and updating the hardware database and input manager. It preserves the serialized payload of every shipped hardware profile, including the Elecom and NES30 Pro records. Fresh gameplay testing is still required for either target controller. [Cuphead recipe](../toolkit/adapters/cuphead/data.json)
+
+All five projects have some combination of game discovery, controller identities, configuration parsing, backup bookkeeping and hashing. The productive sharing boundary is discovery and transaction handling. Each game retains its own rules about object identity, axis numbering, backend selection, ownership and permissible changes. The companion folders contained local game assemblies and serialized assets, build products, Steam configuration backups, preferences and paths. A distributable package must use an explicit source allowlist. The audited Hacktag repository was private and had no declared license or releases at the time of inspection. The owner approved MIT licensing for the toolkit source in the new distribution. This approval covers the toolkit source only. [License](../LICENSE)

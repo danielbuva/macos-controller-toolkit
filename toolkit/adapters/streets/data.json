@@ -1,0 +1,31 @@
+{
+  "id": "streets",
+  "title": "Streets of Rogue",
+  "steam_appid": "512900",
+  "install_dir": "Streets of Rogue",
+  "build_id": "19266903",
+  "version": "Steam build 19266903 · Unity 2022.3.60f1",
+  "framework": "Rewired native macOS with Apple Game Controller and a Unity fallback",
+  "availability": "research",
+  "verification": "experimental",
+  "scope": [
+    "Historical patch changes the 8BitdoSN30Pro profile in sharedassets0.assets (48446) and Rewired settings in level0 (19614).",
+    "Enable the Apple controller route, update reconnection behavior and keep distinct Unity fallback mappings for both pads."
+  ],
+  "limitations": [
+    "Installation is unavailable until a clean build can be reproduced and restored from depot-matching source files. Retained backups already contain earlier modifications.",
+    "The research transform changes a shipped 8BitDo profile. Check older controller compatibility before enabling installation.",
+    "Historical runtime records describe both controllers appearing separately. Full control-by-control gameplay acceptance on the toolkit is pending."
+  ],
+  "originals": {},
+  "outputs": {},
+  "evidence": {
+    "source_depot": "512902",
+    "depot_manifest": "8062407440967471417",
+    "publisher_sha1": {
+      "StreetsOfRogueMac.app/Contents/Resources/Data/level0": "3f87f8d38045fbf0ef43e9cffa2d5f5ee1a76624",
+      "StreetsOfRogueMac.app/Contents/Resources/Data/sharedassets0.assets": "4d8fbe64b09435b57d07d75a64714a747c6a1214"
+    },
+    "method": "Rebuilt a retained, previously modified installation in private staging. Verified the staged object inventories and decoded Rewired records."
+  }
+}

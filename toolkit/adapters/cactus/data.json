@@ -1,0 +1,30 @@
+{
+  "id": "cactus",
+  "title": "Assault Android Cactus",
+  "steam_appid": "250110",
+  "install_dir": "Assault Android Cactus",
+  "build_id": "3789944",
+  "version": "Steam build 3789944 · Unity 2017.4.24f1",
+  "framework": "Rewired with Unity's macOS joystick backend",
+  "availability": "research",
+  "verification": "experimental",
+  "scope": [
+    "Update the 8BitDo hardware profile (7688) and Rewired backend setting (8066) in sharedassets0.assets.",
+    "Map each pad's face buttons to its game actions and retain distinct Unity fallback tables."
+  ],
+  "limitations": [
+    "Installation is unavailable until a clean build can be reproduced and restored from a depot-matching source asset. The earliest retained backup already contains previous modifications.",
+    "The research transform repurposes a shipped 8BitDo controller profile. Older controller behavior needs testing before release.",
+    "The retained mappings cover two Bluetooth identities. Release gameplay acceptance is pending."
+  ],
+  "originals": {},
+  "outputs": {},
+  "evidence": {
+    "source_depot": "250112",
+    "depot_manifest": "9189220540754605908",
+    "publisher_sha1": {
+      "cactus_osx.app/Contents/Resources/Data/sharedassets0.assets": "25f92c2862477987786f6b64c86eac4abf8d2e50"
+    },
+    "method": "Rebuilt a retained, previously modified installation in private staging. Verified the staged object inventory and decoded Rewired records."
+  }
+}

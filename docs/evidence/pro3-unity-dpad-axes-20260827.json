@@ -1,0 +1,17 @@
+{
+  "controller": "8BitDo Pro 3",
+  "capture_time_local": "2026-08-27T21:27:55-07:00",
+  "input_order": ["D-pad Up", "D-pad Right", "D-pad Down", "D-pad Left"],
+  "unity_one_based_axes": {
+    "D-pad Horizontal": 5,
+    "D-pad Vertical": 6
+  },
+  "direction_poles": {
+    "D-pad Up": "vertical negative",
+    "D-pad Right": "horizontal positive",
+    "D-pad Down": "vertical positive",
+    "D-pad Left": "horizontal negative"
+  },
+  "observed_axis_groups": [6, 5, 6, 5],
+  "notes": "Captured inside Unity 2018.4.30f1. Replaces the incorrect reference assumption of axes 7/8."
+}

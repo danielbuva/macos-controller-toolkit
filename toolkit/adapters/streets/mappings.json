@@ -1,0 +1,132 @@
+{
+  "controllers": {
+    "pro3": {
+      "display_name": "8BitDo Pro 3",
+      "rewired_hardware_identifier": "AppleGameControllerExtendedGamepadNoneHID8BitDoPro3",
+      "name_regex": ".*8BitDo Pro 3.*",
+      "vendor_id": 11720,
+      "product_id": 24585,
+      "unity_fallback": {
+        "axes": {
+          "Move X": {
+            "source_axis": 1,
+            "invert": false
+          },
+          "Move Y": {
+            "source_axis": 2,
+            "invert": true
+          },
+          "Aim X": {
+            "source_axis": 3,
+            "invert": false
+          },
+          "Aim Y": {
+            "source_axis": 4,
+            "invert": true
+          }
+        },
+        "buttons": {
+          "Interact / Confirm": 2,
+          "Cancel / Back": 1,
+          "Inventory / UI Extra (Y prompt)": 4,
+          "Quests / UI Extra 2 (X prompt)": 5,
+          "Previous Selection / Left Menu": 7,
+          "Special Ability / Page Up": 9,
+          "Next Selection / Right Menu": 8,
+          "Attack / Page Down": 10,
+          "Stats / Back Button": 11,
+          "Menu / Pause": 12,
+          "Next Level": 13,
+          "Chat": 14
+        },
+        "dpad": {
+          "Select Up / Menu Up": {
+            "source_axis": 8,
+            "pole": "negative"
+          },
+          "Select Right / Menu Right": {
+            "source_axis": 7,
+            "pole": "positive"
+          },
+          "Select Down / Menu Down": {
+            "source_axis": 8,
+            "pole": "positive"
+          },
+          "Select Left / Menu Left": {
+            "source_axis": 7,
+            "pole": "negative"
+          }
+        }
+      }
+    },
+    "ultimate2": {
+      "display_name": "8BitDo Ultimate 2 Wireless",
+      "rewired_hardware_identifier": "AppleGameControllerExtendedGamepadNoneHID8BitDoUltimate2Wireless",
+      "name_regex": ".*8BitDo Ultimate 2.*",
+      "vendor_id": 11720,
+      "product_id": 24594,
+      "unity_fallback": {
+        "axes": {
+          "Move X": {
+            "source_axis": 1,
+            "invert": false
+          },
+          "Move Y": {
+            "source_axis": 2,
+            "invert": true
+          },
+          "Aim X": {
+            "source_axis": 3,
+            "invert": false
+          },
+          "Aim Y": {
+            "source_axis": 4,
+            "invert": true
+          }
+        },
+        "buttons": {
+          "Interact / Confirm": 1,
+          "Cancel / Back": 2,
+          "Inventory / UI Extra (Y prompt)": 5,
+          "Quests / UI Extra 2 (X prompt)": 4,
+          "Previous Selection / Left Menu": 7,
+          "Special Ability / Page Up": 9,
+          "Next Selection / Right Menu": 8,
+          "Attack / Page Down": 10,
+          "Stats / Back Button": 11,
+          "Menu / Pause": 12,
+          "Next Level": 13,
+          "Chat": 14
+        },
+        "dpad": {
+          "Select Up / Menu Up": {
+            "source_axis": 8,
+            "pole": "negative"
+          },
+          "Select Right / Menu Right": {
+            "source_axis": 7,
+            "pole": "positive"
+          },
+          "Select Down / Menu Down": {
+            "source_axis": 8,
+            "pole": "positive"
+          },
+          "Select Left / Menu Left": {
+            "source_axis": 7,
+            "pole": "negative"
+          }
+        }
+      }
+    }
+  },
+  "controller_profile": {
+    "name": "8BitdoSN30Pro",
+    "guid": "6d33fb97-9b0b-4100-a015-668acb50eeeb"
+  },
+  "rewired": {
+    "macos_backend": "native",
+    "apple_game_controller": true,
+    "steam_controller_support": false,
+    "reassign_joystick_to_previous_owner_on_reconnect": false
+  }
+}
