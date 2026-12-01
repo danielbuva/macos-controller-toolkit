@@ -1,0 +1,25 @@
+Controller Toolkit for macOS
+
+The Games list checks the Steam installations it discovers. Choose Folder lets you inspect an installation on another drive. Select the folder containing the game’s .app. Quit the game and let any Steam update finish. Preview Patch checks the selected build. Apply Patch asks before changing files. Verify Files rereads them from disk. Restore Originals uses the backup for that installation. If a change was interrupted, use Recover.
+
+Controller monitor shows raw HID inputs for connected game controllers. Wake a controller and press a button to see it. On a Bluetooth Pro 3 the physical labels come from a recorded test sequence. Each game can interpret those controls differently. Events remain in memory while the monitor is open.
+
+Installation demo runs a local, synthetic example. It is available without a controller or a game. Use it to see how an installation handles unexpected file contents.
+
+Python setup
+The app includes the patch engine. Install Python 3.11 through 3.14 (standard CPython) from python.org or Homebrew. For game-file builds, create the dedicated environment once. With the app in /Applications, run these commands in Terminal:
+
+    VENV="$HOME/Library/Application Support/Controller Toolkit/venv"
+    python3 -m venv "$VENV"
+    "$VENV/bin/python3" -m pip install --require-hashes --only-binary=:all: -r "/Applications/Controller Toolkit.app/Contents/Resources/Engine/requirements-lock.txt"
+
+If the app is elsewhere, replace the /Applications path with its actual location. The app automatically checks this environment on its next operation. Rescan refreshes the Games list. Keep a working backup until you have restored your installation.
+
+Troubleshooting
+• No matching profile — check the device’s Bluetooth mode and both hardware IDs. USB, dongles and other modes may present different identities.
+• Unrecognized or unsupported version — submit a compatibility report with the Steam build, toolkit version, macOS version and controller model/mode. Keep the game files private.
+• Permission error — check that you have write access to the game and backup folders. Avoid running the app as an administrator.
+• Missing or damaged backup — use the game distributor’s official file verification or reinstall feature to retrieve originals.
+
+Uninstall
+Restore each patched game first. Move the app to the Trash. The dedicated Python environment can then be removed from ~/Library/Application Support/Controller Toolkit/venv. Keep transaction backups until restoration is verified.

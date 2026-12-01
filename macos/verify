@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+cd "$root"
+xcrun swiftc -target "$(uname -m)-apple-macosx13.0" -parse-as-library -swift-version 5 -warnings-as-errors \
+    macos/Sources/Devices.swift macos/Sources/Engine.swift macos/Sources/DeviceView.swift \
+    macos/Sources/Workspace.swift macos/Sources/WorkspaceView.swift macos/Tests/Verify.swift \
+    -o "$work/verify"
+case $# in
+    0) "$work/verify" ;;
+    1) ./controller-kit list --json > "$work/list.json"
+       ./controller-kit demo --json > "$work/demo.json"
+       "$work/verify" "$work/list.json" "$work/demo.json" "$1" ;;
+    *) echo "usage: macos/verify [demo-screenshot.png]" >&2; exit 2 ;;
+esac

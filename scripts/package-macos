@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Build a universal, ad-hoc-signed macOS app and a deterministic ZIP."""
+import argparse
+import hashlib
+import os
+import plistlib
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+APP = "Controller Toolkit.app"
+
+
+def run(*args):
+    subprocess.run(args, check=True, cwd=ROOT)
+
+
+def release_files():
+    names = (ROOT / "release-files.txt").read_text().splitlines()
+    if names != sorted(set(names)):
+        raise ValueError("Invalid release file list")
+    result = []
+    for name in names:
+        file = ROOT / name
+        if not file.is_relative_to(ROOT) or file.resolve() != file or not file.is_file():
+            raise ValueError(f"Unsafe or missing release input: {name}")
+        result.append(file)
+    return result
+
+
+def copy_engine(destination, files):
+    includes = [ROOT / "controller-kit", ROOT / "requirements.txt", ROOT / "requirements-lock.txt"]
+    includes += [file for file in files if file.is_relative_to(ROOT / "toolkit") and file.suffix in {".py", ".json", ".c"}]
+    required = [ROOT / "toolkit/cli.py", ROOT / "toolkit/transaction.py"]
+    if not all(file in includes for file in required):
+        raise ValueError("The source tree does not contain a complete toolkit engine")
+    for file in sorted(includes):
+        if file.is_symlink() or file.resolve() != file:
+            raise ValueError(f"Unexpected symlink in source: {file.name}")
+        target = destination / file.relative_to(ROOT)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(file, target)
+        target.chmod(0o755 if file.name == "controller-kit" else 0o644)
+
+
+def package(tmp, out):
+    init = (ROOT / "toolkit/__init__.py").read_text()
+    version = re.search(r'^__version__ = "([0-9]+\.[0-9]+\.[0-9]+(?:rc[0-9]+)?)"$', init, re.M)[1]
+    short = version.split("rc")[0]
+    bundle = tmp / APP
+    contents = bundle / "Contents"
+    executable = contents / "MacOS" / "ControllerToolkit"
+    resources = contents / "Resources"
+    executable.parent.mkdir(parents=True)
+    resources.mkdir()
+    files = release_files()
+    sources = [p for p in files if p.parent == ROOT / "macos/Sources" and p.suffix == ".swift"]
+    for arch in ("arm64", "x86_64"):
+        run("xcrun", "swiftc", "-parse-as-library", "-O", "-swift-version", "5", "-warnings-as-errors",
+            "-target", arch + "-apple-macosx13.0", *sources,
+            "-o", tmp / arch)
+    run("xcrun", "lipo", "-create", tmp / "arm64", tmp / "x86_64", "-output", executable)
+    copy_engine(resources / "Engine", files)
+    shutil.copyfile(ROOT / "macos/Setup.txt", resources / "Setup.txt")
+    for name in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
+        shutil.copyfile(ROOT / name, resources / name)
+    icons = tmp / "ControllerToolkit.iconset"
+    icons.mkdir()
+    run("xcrun", "swift", ROOT / "macos/BuildIcon.swift", icons)
+    run("xcrun", "iconutil", "-c", "icns", icons, "-o", resources / "ControllerToolkit.icns")
+    info = {
+        "CFBundleDevelopmentRegion": "en", "CFBundleExecutable": executable.name,
+        "CFBundleIdentifier": "com.danielvaldecantos.controller-toolkit", "CFBundleName": "Controller Toolkit",
+        "CFBundleIconFile": "ControllerToolkit.icns", "CFBundlePackageType": "APPL", "CFBundleShortVersionString": short, "CFBundleVersion": version.replace("rc", "fc"),
+        "CFBundleInfoDictionaryVersion": "6.0", "LSMinimumSystemVersion": "13.0",
+        "NSHighResolutionCapable": True, "NSPrincipalClass": "NSApplication",
+        "LSApplicationCategoryType": "public.app-category.utilities"
+    }
+    (contents / "Info.plist").write_bytes(plistlib.dumps(info))
+    run("codesign", "--force", "--sign", "-", "--timestamp=none", bundle)
+    run("codesign", "--verify", "--strict", "--deep", bundle)
+    # ZIP timestamps, transfer mode and entry order are independent of checkout
+    # mtimes, time zone, umask and the absolute build directory.
+    archive = tmp / f"Controller-Toolkit-{version}-macOS.zip"
+    with zipfile.ZipFile(archive, "w") as zipped:
+        for file in sorted(p for p in bundle.rglob("*") if p.is_file()):
+            entry = zipfile.ZipInfo(file.relative_to(tmp).as_posix(), (2020, 1, 1, 0, 0, 0))
+            entry.create_system = 3
+            permission = 0o755 if os.access(file, os.X_OK) else 0o644
+            entry.external_attr = (stat.S_IFREG | permission) << 16
+            zipped.writestr(entry, file.read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+    out.mkdir(parents=True, exist_ok=True)
+    digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+    checksum = tmp / (archive.name + ".sha256")
+    checksum.write_text(f"{digest}  {archive.name}\n")
+    for file in (archive, checksum):
+        target = out / file.name
+        if target.exists() and target.read_bytes() != file.read_bytes():
+            raise ValueError(f"Choose a new output directory. {target} already contains a different build.")
+    for file in (archive, checksum):
+        shutil.copyfile(file, out / file.name)
+    print(out / archive.name)
+    print(digest)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("out", type=Path, nargs="?", default=ROOT / "build/distribution")
+    options = parser.parse_args()
+    if sys.platform != "darwin":
+        parser.error("Build on macOS with the Xcode command line tools")
+    with tempfile.TemporaryDirectory() as directory:
+        package(Path(directory), options.out.resolve())
