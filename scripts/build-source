@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""Produce the release source ZIP exclusively from its reviewed file list."""
+import argparse
+import hashlib
+import re
+import stat
+import tempfile
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", nargs="?", type=Path, default=ROOT / "build/distribution")
+    directory = parser.parse_args().output.resolve()
+    directory.mkdir(parents=True, exist_ok=True)
+    paths = (ROOT / "release-files.txt").read_text().splitlines()
+    if paths != sorted(set(paths)) or "release-files.txt" not in paths:
+        raise ValueError("Invalid release allowlist")
+    version = re.search(r'^__version__ = "([a-z0-9.]+)"$', (ROOT / "toolkit/__init__.py").read_text(), re.M)[1]
+    name = f"Controller-Toolkit-{version}-source.zip"
+    with tempfile.TemporaryDirectory(dir=directory) as scratch:
+        temporary = Path(scratch) / name
+        with zipfile.ZipFile(temporary, "w") as archive:
+            for filename in paths:
+                path = ROOT / filename
+                if not filename or path.resolve() != path or not path.is_relative_to(ROOT) or not path.is_file():
+                    raise ValueError(f"Unsafe or absent release input {filename}")
+                if filename.startswith("/") or ".." in Path(filename).parts:
+                    raise ValueError("Invalid release member")
+                member = zipfile.ZipInfo("macos-controller-toolkit/" + filename, (2020, 1, 1, 0, 0, 0))
+                member.create_system = 3
+                member.external_attr = (stat.S_IFREG | (0o755 if path.stat().st_mode & 0o111 else 0o644)) << 16
+                archive.writestr(member, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+        digest = hashlib.sha256(temporary.read_bytes()).hexdigest()
+        target = directory / name
+        if target.exists() and hashlib.sha256(target.read_bytes()).hexdigest() != digest:
+            raise ValueError("Choose a fresh output directory for this revision")
+        temporary.replace(target)
+        (directory / (name + ".sha256")).write_text(f"{digest}  {name}\n")
+        print(target)
+
+
+if __name__ == "__main__":
+    main()

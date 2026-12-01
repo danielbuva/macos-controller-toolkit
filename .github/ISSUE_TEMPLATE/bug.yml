@@ -1,0 +1,18 @@
+name: Installation or interface issue
+description: Report an unexpected result while inspecting, installing or restoring.
+title: "[Bug] "
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Operation and reproduction steps
+      description: Include toolkit version, macOS, game build, install state, backup state and the command or UI action.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual result
+      description: Paste the error message after removing private paths. Keep game files, personal data and complete logs private.
+    validations:
+      required: true

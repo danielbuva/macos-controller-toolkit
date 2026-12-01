@@ -1,0 +1,29 @@
+name: Controller compatibility report
+description: Record the physical input, observed game action and exact configuration.
+title: "[Compatibility] "
+body:
+  - type: textarea
+    id: environment
+    attributes:
+      label: Toolkit report
+      description: Paste reviewed output from the compatibility report or controller-kit report GAME --json. Omit private paths, serials, saves, game assets and full logs.
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: What did you try?
+      description: Give the game build, controller model/connection, Steam Input setting, player order, scene, and what happened before and after. Mark controls you did not test.
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence
+    attributes:
+      label: How was the result observed?
+      options:
+        - Physical gameplay
+        - Raw controller monitor
+        - Automated file verification
+        - Synthetic demonstration
+    validations:
+      required: true

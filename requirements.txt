@@ -1,0 +1,4 @@
+# Direct dependencies. For installations, use requirements-lock.txt with hashes.
+UnityPy==1.25.2
+TypeTreeGeneratorAPI==0.0.10
+dnfile==0.18.0

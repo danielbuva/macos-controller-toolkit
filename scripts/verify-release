@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Compare release ZIPs to the reviewed source manifest, then smoke-test their CLI."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import plistlib
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+from pathlib import Path, PurePosixPath
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE_PREFIX = "macos-controller-toolkit/"
+APP_PREFIX = "Controller Toolkit.app/Contents/"
+FORBIDDEN_DIRS = {".git", ".venv", ".vendor", "__pycache__", "backups", "reports", "state", "node_modules"}
+FORBIDDEN_SUFFIXES = {".dll", ".exe", ".assets", ".dylib", ".so", ".tsv", ".p12", ".pem", ".key", ".pyc"}
+
+
+def check(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def read_manifest():
+    lines = (ROOT / "release-files.txt").read_text().splitlines()
+    check(lines and len(lines) == len(set(lines)), "Empty or duplicate source manifest entries")
+    for name in lines:
+        path = PurePosixPath(name)
+        check(path.parts and not path.is_absolute() and ".." not in path.parts and str(path) == name,
+              f"Unsafe source path {name!r}")
+        check(FORBIDDEN_DIRS.isdisjoint(path.parts) and path.suffix.lower() not in FORBIDDEN_SUFFIXES,
+              f"Forbidden release file {name}")
+        source = ROOT / path
+        check(source.is_file() and source.resolve() == source, f"Missing or linked source file {name}")
+    check({"release-files.txt", "requirements-lock.txt", "LICENSE", "controller-kit"} <= set(lines),
+          "Source manifest is incomplete")
+    return set(lines)
+
+
+def zip_files(archive):
+    files = {}
+    for info in archive.infolist():
+        name = info.filename
+        check(name not in files and not info.is_dir() and stat.S_ISREG(info.external_attr >> 16),
+              f"Archive contains a duplicate, directory or special file: {name!r}")
+        files[name] = info
+    return files
+
+
+def matches(filenames, expected):
+    differences = set(filenames) ^ set(expected)
+    check(not differences, "Unexpected or missing archive members: " + ", ".join(sorted(differences)))
+
+
+def compare(archive, files):
+    for name, source in files.items():
+        check(archive.read(name) == source.read_bytes(), f"Content mismatch for {name}")
+
+
+def extract(archive, tmp, allowed):
+    # The complete zip member set was already compared to the approved paths.
+    for name in allowed:
+        info = archive.getinfo(name)
+        path = tmp / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with archive.open(info) as src, path.open("xb") as dest:
+            shutil.copyfileobj(src, dest)
+        path.chmod((info.external_attr >> 16) & 0o777)
+
+
+def smoke(root):
+    env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONNOUSERSITE": "1"}
+    env.pop("PYTHONPATH", None)
+    for command in (("list", "--json"), ("demo", "--json")):
+        finished = subprocess.run([str(root / "controller-kit"), *command], env=env,
+                                  text=True, capture_output=True, check=True)
+        result = json.loads(finished.stdout)
+        if command[0] == "demo":
+            check(result["fixture"] == "synthetic" and result["steps"][-1]["state"] == "modified",
+                  "Packaged demo failed its unknown-build check")
+        else:
+            check(any(game["id"] == "hacktag" for game in result), "Missing Hacktag")
+
+
+def verify_source(path, manifest, tmp):
+    with ZipFile(path) as archive:
+        expected = {SOURCE_PREFIX + name: ROOT / name for name in manifest}
+        matches(zip_files(archive), expected)
+        compare(archive, expected)
+        extract(archive, tmp, expected)
+    smoke(tmp / SOURCE_PREFIX)
+
+
+def verify_app(path, manifest, tmp):
+    # All published data files and code in the app are compared byte for byte.
+    # Only swiftc/codesign products and the generated plist vary with toolchain.
+    engine = {name for name in manifest if name.startswith("toolkit/")
+              and Path(name).suffix in {".py", ".c", ".json"}}
+    engine.update(("controller-kit", "requirements.txt", "requirements-lock.txt"))
+    shipped = {"Resources/Engine/" + name: ROOT / name for name in engine}
+    shipped["Resources/Setup.txt"] = ROOT / "macos/Setup.txt"
+    for name in ("LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"):
+        if name in manifest:
+            shipped["Resources/" + name] = ROOT / name
+    fixed = {APP_PREFIX + name: source for name, source in shipped.items()}
+    generated = {"Info.plist", "_CodeSignature/CodeResources", "MacOS/ControllerToolkit", "Resources/ControllerToolkit.icns"}
+    approved = fixed.keys() | {APP_PREFIX + name for name in generated}
+    with ZipFile(path) as archive:
+        matches(zip_files(archive), approved)
+        compare(archive, fixed)
+        icon = archive.read(APP_PREFIX + "Resources/ControllerToolkit.icns")
+        check(icon[:4] == b"icns" and len(icon) == int.from_bytes(icon[4:8], "big"), "Invalid app icon")
+        info = plistlib.loads(archive.read(APP_PREFIX + "Info.plist"))
+        check(info["CFBundleExecutable"] == "ControllerToolkit" and info["LSMinimumSystemVersion"] == "13.0",
+              "Wrong macOS bundle entry point or minimum version")
+        extract(archive, tmp, approved)
+    contents = tmp / APP_PREFIX
+    smoke(contents / "Resources/Engine")
+    if sys.platform == "darwin":
+        subprocess.run(["codesign", "--verify", "--strict", "--deep", contents.parent], check=True)
+        binary = contents / "MacOS/ControllerToolkit"
+        archs = subprocess.check_output(["xcrun", "lipo", "-archs", binary], text=True).split()
+        check(set(archs) == {"arm64", "x86_64"}, "Missing architecture in application")
+
+
+def verify_checksum(path):
+    sidecar = path.with_name(path.name + ".sha256")
+    fields = sidecar.read_text().strip().split(maxsplit=1)
+    actual = hashlib.sha256(path.read_bytes()).hexdigest()
+    check(fields == [actual, path.name], f"Checksum file does not match {path.name}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source_zip", type=Path)
+    parser.add_argument("--app", type=Path)
+    args = parser.parse_args()
+    manifest = read_manifest()
+    with tempfile.TemporaryDirectory(prefix="verify-controller-release-") as temp:
+        verify_checksum(args.source_zip)
+        verify_source(args.source_zip, manifest, Path(temp) / "source")
+        if args.app:
+            verify_checksum(args.app)
+            verify_app(args.app, manifest, Path(temp) / "binary")
+    print("Release contents, checksums and packaged CLI smoke tests passed.")
