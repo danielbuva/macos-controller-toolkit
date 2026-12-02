@@ -64,3 +64,8 @@ jobs:
           scripts/package-macos "$RUNNER_TEMP/second"
           cmp "$RUNNER_TEMP/first/"*-macOS.zip "$RUNNER_TEMP/second/"*-macOS.zip
           scripts/verify-release "$RUNNER_TEMP/first/"*-source.zip --app "$RUNNER_TEMP/first/"*-macOS.zip
+          test_home=$(mktemp -d "$RUNNER_TEMP/runtime-home.XXXXXX")
+          HOME="$test_home" ./controller-kit setup-runtime --json
+          HOME="$test_home" ./controller-kit setup-runtime --json | grep -F 'already set up'
+          unzip -q "$RUNNER_TEMP/first/"*-macOS.zip -d "$RUNNER_TEMP/app"
+          HOME="$test_home" "$RUNNER_TEMP/app/Controller Toolkit.app/Contents/MacOS/ControllerToolkit" --check-installation | grep -F "Using the managed Python runtime."

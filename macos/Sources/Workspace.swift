@@ -17,6 +17,7 @@ final class Workspace: ObservableObject {
     @Published var backup: String?
     @Published var statusMessage: String?
     @Published var planned = false
+    @Published private(set) var runtimeReady = Engine.managedInterpreter != nil
     private var inspected: [String: Install] = [:]
     private var manualRoots: [String: Set<String>] = [:]
 
@@ -139,6 +140,24 @@ final class Workspace: ObservableObject {
                 let pretty = try JSONSerialization.data(withJSONObject: object, options: [.prettyPrinted, .sortedKeys])
                 reportText = String(decoding: pretty, as: UTF8.self)
             } catch { issue = error.localizedDescription }
+        }
+    }
+
+    func installRuntime() {
+        guard busy == nil else { return }
+        busy = "Installing game patch dependencies…"
+        issue = nil
+        result = nil
+        Task {
+            defer { busy = nil }
+            do {
+                let outcome = try await Engine.decode(["setup-runtime"], as: Outcome.self)
+                runtimeReady = Engine.managedInterpreter != nil
+                result = outcome.message
+            } catch {
+                runtimeReady = Engine.managedInterpreter != nil
+                issue = error.localizedDescription
+            }
         }
     }
 

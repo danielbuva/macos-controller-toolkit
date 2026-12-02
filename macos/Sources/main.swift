@@ -56,6 +56,9 @@ enum ControllerApplication {
                 let games = try JSONDecoder().decode([Game].self, from: Engine.run(["list"]))
                 let receipt = try JSONDecoder().decode(Demonstration.self, from: Engine.run(["demo"]))
                 guard !games.isEmpty, !receipt.steps.isEmpty else { throw EngineFailure("Registry or demonstration returned no entries.") }
+                if !Engine.usesOverride, Engine.managedInterpreter != nil {
+                    print("Using the managed Python runtime.")
+                }
                 print("Bundled engine returned \(games.count) game profiles and completed \(receipt.steps.count) synthetic steps.")
             } catch {
                 FileHandle.standardError.write(Data((error.localizedDescription + "\n").utf8))

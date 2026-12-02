@@ -7,7 +7,7 @@ The app uses the same Python registry, compatibility checks, builders, receipts 
 ## Use the app
 
 1. Expand the release ZIP and move **Controller Toolkit.app** to Applications.
-2. Set up standard CPython 3.11–3.14 with the bundled requirements. The in-app help button opens the exact commands. [Setup instructions](Setup.txt)
+2. Install standard CPython 3.11–3.14. Choose **Set Up Patching** to download and verify the app’s pinned dependencies. [Setup instructions](Setup.txt)
 3. Select a game. The app searches configured Steam libraries. For another location, use **Choose Folder** and select the directory that contains the game’s app bundle.
 4. Review the proposed changes and supported build. Quit the game and finish any Steam update. **Preview Patch** builds in staging and checks the output hashes. A successful preview enables **Apply Patch** and a confirmation prompt.
 5. Use **Verify Patch** to reread installed files. **Restore Originals** requires a verified toolkit backup. If an operation was interrupted, choose **Recover**. If restored files or the build are unrecognized, **Prepare Compatibility Report** produces a local preview you can copy into an issue.
@@ -28,7 +28,7 @@ codesign --verify --deep --strict "Controller Toolkit.app"
 "Controller Toolkit.app/Contents/MacOS/ControllerToolkit" --check-installation
 ```
 
-The check uses the embedded engine to read the registry and complete the synthetic transaction. For a particular Python environment, set `CONTROLLER_KIT_PYTHON` to the absolute interpreter path. Finder launches discover the dedicated environment in [Setup instructions](Setup.txt), then check the standard Homebrew and python.org locations.
+The check uses the embedded engine to read the registry and complete the synthetic transaction. For a particular Python environment, set `CONTROLLER_KIT_PYTHON` to the absolute interpreter path. Finder launches discover the environment matching the bundled dependency lockfile, then check the legacy manual environment and standard Python locations. [Setup instructions](Setup.txt)
 
 Both slices target macOS 13. SwiftUI and AppKit supply the interface. The build script compiles each architecture, builds the app icon, copies the Python source and pinned dependency list, and signs the resulting universal bundle ad hoc. The ZIP includes the app, and the adjacent SHA-256 covers the ZIP. The installed Python runtime and its dependencies are external.
 

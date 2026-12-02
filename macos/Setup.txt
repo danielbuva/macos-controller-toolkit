@@ -7,13 +7,13 @@ Controller monitor shows raw HID inputs for connected game controllers. Wake a c
 Installation demo runs a local, synthetic example. It is available without a controller or a game. Use it to see how an installation handles unexpected file contents.
 
 Python setup
-The app includes the patch engine. Install Python 3.11 through 3.14 (standard CPython) from python.org or Homebrew. For game-file builds, create the dedicated environment once. With the app in /Applications, run these commands in Terminal:
+Install standard CPython 3.11 through 3.14 from python.org or Homebrew. In Controller Toolkit, choose Set Up Patching and confirm the download. The app installs and checks the pinned wheels from PyPI in a dedicated user environment. The installation demo and controller monitor are available separately from patch dependency setup.
 
-    VENV="$HOME/Library/Application Support/Controller Toolkit/venv"
-    python3 -m venv "$VENV"
-    "$VENV/bin/python3" -m pip install --require-hashes --only-binary=:all: -r "/Applications/Controller Toolkit.app/Contents/Resources/Engine/requirements-lock.txt"
+For Terminal setup, run this from the source directory:
 
-If the app is elsewhere, replace the /Applications path with its actual location. The app automatically checks this environment on its next operation. Rescan refreshes the Games list. Keep a working backup until you have restored your installation.
+    ./controller-kit setup-runtime
+
+This prepares the same environment the app finds automatically. Restart the app or choose Rescan if needed. A previously configured venv remains usable. If setup fails, check connectivity to PyPI and that you're using a standard 64-bit CPython.
 
 Troubleshooting
 • No matching profile — check the device’s Bluetooth mode and both hardware IDs. USB, dongles and other modes may present different identities.
@@ -22,4 +22,4 @@ Troubleshooting
 • Missing or damaged backup — use the game distributor’s official file verification or reinstall feature to retrieve originals.
 
 Uninstall
-Restore each patched game first. Move the app to the Trash. The dedicated Python environment can then be removed from ~/Library/Application Support/Controller Toolkit/venv. Keep transaction backups until restoration is verified.
+Restore each patched game first. Move the app to the Trash. The dedicated Python environments can then be removed from ~/Library/Application Support/Controller Toolkit/Runtimes and, if present, venv. Keep transaction backups until restoration is verified.

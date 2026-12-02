@@ -16,6 +16,7 @@ def arguments(argv):
     for name, description in (
         ("list", "Discover local Steam games and compatibility status"),
         ("controllers", "Show connected joystick and gamepad identities"),
+        ("setup-runtime", "Install hash-locked patch dependencies for the macOS app"),
         ("demo", "Run a synthetic installation, restoration and refusal"),
         ("status", "Identify an installation by Steam metadata and file hashes"),
         ("plan", "Build and verify the proposed patch in a temporary directory"),
@@ -27,7 +28,7 @@ def arguments(argv):
     ):
         cmd = sub.add_parser(name, help=description, description=description)
         cmd.add_argument("--json", action="store_true", help="machine-readable output")
-        if name not in {"list", "controllers", "demo"}:
+        if name not in {"list", "controllers", "demo", "setup-runtime"}:
             cmd.add_argument("game", help="adapter ID shown by list")
             cmd.add_argument("--root", type=Path, help="Steam game directory containing the app bundle")
     return parser.parse_args(argv)
@@ -37,6 +38,10 @@ def run(options):
     from . import demo, discovery, registry, service
 
     name = options.command
+    if name == "setup-runtime":
+        from .runtime import install
+
+        return install()
     if name == "demo":
         return demo.run()
     if name == "controllers":

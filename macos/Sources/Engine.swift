@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 
 struct Install: Decodable, Hashable {
@@ -59,14 +60,32 @@ enum Engine {
         Bundle.main.bundleURL.appendingPathComponent("Contents/Resources/Engine", isDirectory: true)
     }
 
-    static func interpreter() throws -> String {
+    static var managedInterpreter: String? {
+        let lock = directory.appendingPathComponent("requirements-lock.txt")
+        guard let data = try? Data(contentsOf: lock) else { return nil }
+        let hash = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+        let root = ("~/Library/Application Support/Controller Toolkit/Runtimes" as NSString).expandingTildeInPath
+        let path = URL(fileURLWithPath: root).appendingPathComponent(hash)
+        guard FileManager.default.fileExists(atPath: path.appendingPathComponent("ready").path) else { return nil }
+        let python = path.appendingPathComponent("bin/python3").path
+        return FileManager.default.isExecutableFile(atPath: python) ? python : nil
+    }
+
+    static var usesOverride: Bool {
+        ProcessInfo.processInfo.environment["CONTROLLER_KIT_PYTHON"] != nil
+    }
+
+    static func interpreter(settingUp: Bool = false) throws -> String {
         if let specified = ProcessInfo.processInfo.environment["CONTROLLER_KIT_PYTHON"] {
             guard specified.hasPrefix("/"), FileManager.default.isExecutableFile(atPath: specified) else {
                 throw EngineFailure("CONTROLLER_KIT_PYTHON must name an executable Python interpreter by its full path.")
             }
             return specified
         }
-        let candidates = [environmentPath, "/opt/homebrew/bin/python3", "/usr/local/bin/python3"]
+        if !settingUp, let managed = managedInterpreter { return managed }
+        let basePythons = ["/opt/homebrew/bin/python3", "/usr/local/bin/python3"]
+            + (11...14).reversed().map { "/Library/Frameworks/Python.framework/Versions/3.\($0)/bin/python3" }
+        let candidates = settingUp ? basePythons + [environmentPath] : [environmentPath] + basePythons
         guard let path = candidates.first(where: FileManager.default.isExecutableFile(atPath:)) else {
             throw EngineFailure("Install Python and set up the toolkit environment. Open Setup Instructions below.")
         }
@@ -92,7 +111,7 @@ enum Engine {
               let errors = FileHandle(forWritingAtPath: stderr.path) else { throw EngineFailure("Could not prepare the engine log in the temporary directory.") }
         defer { try? errors.close() }
         process.currentDirectoryURL = directory
-        process.executableURL = URL(fileURLWithPath: try interpreter())
+        process.executableURL = URL(fileURLWithPath: try interpreter(settingUp: args.first == "setup-runtime"))
         process.arguments = ["-E", "-s", "-B", "-m", "toolkit.cli"] + args + ["--json"]
         process.standardOutput = pipe
         process.standardError = errors

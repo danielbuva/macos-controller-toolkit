@@ -2,7 +2,7 @@
 
 Pressing the right bumper used to pause Hacktag on an 8BitDo Pro 3. Correcting a Unity binding fixed the file on disk, but a second input table and managed button readers still determined what the game saw. This toolkit repairs that input path and adds dedicated controller profiles to Cuphead.
 
-**[Download the macOS release candidate](https://github.com/danielbuva/macos-controller-toolkit/releases/tag/v0.1.0-rc.1) · [Try the interactive walkthrough](https://danielvaldecantos.com/controller-toolkit.html) · [Watch the 19-second synthetic demonstration](docs/media/hacktag-mapping-walkthrough.mp4)**
+**[Download the macOS release candidate](https://github.com/danielbuva/macos-controller-toolkit/releases/tag/v0.1.0-rc.2) · [Try the interactive walkthrough](https://danielvaldecantos.com/controller-toolkit.html) · [Watch the 19-second synthetic demonstration](docs/media/hacktag-mapping-walkthrough.mp4)**
 
 ![Controller Toolkit running a synthetic installation in the native macOS application](macos/installation-demo.png)
 

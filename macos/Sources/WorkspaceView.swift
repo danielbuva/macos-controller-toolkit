@@ -16,6 +16,7 @@ struct WorkspaceView: View {
     }
     @State private var pending: Change?
     @State private var reportCopied = false
+    @State private var showRuntimeSetup = false
     var body: some View {
         HSplitView {
             VStack(alignment: .leading, spacing: 0) {
@@ -35,6 +36,10 @@ struct WorkspaceView: View {
                     Button { Task { await model.reload() } } label: { Label("Rescan", systemImage: "arrow.clockwise") }
                         .buttonStyle(.borderless).disabled(model.busy != nil).accessibilityHint("Scan configured Steam libraries again")
                     Spacer()
+                    if !model.runtimeReady && !Engine.usesOverride {
+                        Button("Set Up Patching…") { showRuntimeSetup = true }
+                            .buttonStyle(.borderless).disabled(model.busy != nil)
+                    }
                     Button { model.setup() } label: { Image(systemName: "questionmark.circle") }
                         .buttonStyle(.borderless).accessibilityLabel("Setup instructions").help("Setup instructions")
                 }.padding(.horizontal, 16).padding(.vertical, 11)
@@ -60,7 +65,12 @@ struct WorkspaceView: View {
                         Divider()
                         Label("Action needed", systemImage: "exclamationmark.triangle").font(.headline)
                         Text(issue).textSelection(.enabled)
-                        Button("Setup Instructions") { model.setup() }
+                        HStack {
+                            if !Engine.usesOverride {
+                                Button("Set Up Patching…") { showRuntimeSetup = true }.disabled(model.busy != nil)
+                            }
+                            Button("Setup Instructions") { model.setup() }
+                        }
                     }
                     if let result = model.result {
                         Label(result, systemImage: "checkmark.circle").textSelection(.enabled)
@@ -69,6 +79,12 @@ struct WorkspaceView: View {
                 .padding(24).frame(maxWidth: 720, alignment: .leading).frame(maxWidth: .infinity, alignment: .leading)
             }
             .background(Color(nsColor: .windowBackgroundColor))
+        }
+        .alert("Set up game patching", isPresented: $showRuntimeSetup) {
+            Button("Install Dependencies") { model.installRuntime() }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Controller Toolkit uses an installed copy of Python to download and verify the required packages from PyPI. The packages are stored in your user account.")
         }
         .onChange(of: model.page) { page in
             model.select()

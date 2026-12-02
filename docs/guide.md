@@ -2,15 +2,9 @@
 
 ## Install and inspect
 
-1. Download the source archive or the macOS app ZIP and its neighboring SHA-256 file. In the download directory, run `shasum -a 256 -c Controller-Toolkit-0.1.0rc1-macOS.zip.sha256` for the app. The native interface requires macOS 13 or later. The tested host was Apple silicon with macOS 26.6.2. The engine requires Python 3.11 or later. Package availability also depends on your interpreter and architecture. [Release](https://github.com/danielbuva/macos-controller-toolkit/releases/tag/v0.1.0-rc.1)
+1. Download the source archive or the macOS app ZIP and its neighboring SHA-256 file. In the download directory, run `shasum -a 256 -c Controller-Toolkit-0.1.0rc2-macOS.zip.sha256` for the app. The native interface requires macOS 13 or later. The tested host was Apple silicon with macOS 26.6.2. The engine requires Python 3.11 or later. Package availability also depends on your interpreter and architecture. [Release](https://github.com/danielbuva/macos-controller-toolkit/releases/tag/v0.1.0-rc.2)
 2. Extract the app and move it to Applications. The native binary is ad-hoc signed and has no Developer ID or notarization ticket. If Gatekeeper prevents opening the download, build the reviewed source locally with `scripts/package-macos` and the Xcode Command Line Tools, or use the CLI directly. [Distribution details](release.md)
-3. To build game patches, install the pinned wheels in the application's dedicated environment. Install a 64-bit Python from python.org or Homebrew first. A failed wheel install means this interpreter/platform combination lacks a supported dependency.
-
-```sh
-VENV="$HOME/Library/Application Support/Controller Toolkit/venv"
-python3 -m venv "$VENV"
-"$VENV/bin/python3" -m pip install --require-hashes --only-binary=:all: -r "/Applications/Controller Toolkit.app/Contents/Resources/Engine/requirements-lock.txt"
-```
+3. Install standard 64-bit CPython 3.11–3.14 from python.org or Homebrew. In the app, choose **Set Up Patching** and confirm the download from PyPI. The setup checks wheel hashes, package compatibility and imports before the app uses that environment. A failed download or setup can be retried. From the source folder, `./controller-kit setup-runtime` sets up the same app environment.
 
 For the source CLI instead, run the following in the extracted source directory. Discovery and the synthetic demo use the Python standard library.
 
@@ -57,4 +51,4 @@ Use **Prepare Compatibility Report** or run `./controller-kit report GAME --json
 
 ## Uninstall
 
-Restore each game first and check for the original state. Move the app to the Trash, or remove the extracted source folder. Backups and journals live under `~/Library/Application Support/Controller Toolkit/Installs`. Keep them until every restoration you need is verified. The optional Python environment lives alongside them in `venv`.
+Restore each game first and check for the original state. Move the app to the Trash, or remove the extracted source folder. Backups and journals live under `~/Library/Application Support/Controller Toolkit/Installs`. Keep them until every restoration you need is verified. The managed Python environments live alongside them in `Runtimes`. Earlier releases used `venv`.

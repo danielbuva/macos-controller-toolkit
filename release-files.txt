@@ -39,6 +39,7 @@ scripts/verify-release
 tests/test_catalog_service.py
 tests/test_hacktag_adapter.py
 tests/test_rewired.py
+tests/test_runtime.py
 tests/test_transaction.py
 toolkit/__init__.py
 toolkit/adapters/__init__.py
@@ -66,5 +67,6 @@ toolkit/cli.py
 toolkit/demo.py
 toolkit/discovery.py
 toolkit/registry.py
+toolkit/runtime.py
 toolkit/service.py
 toolkit/transaction.py
