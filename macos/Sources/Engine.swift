@@ -54,7 +54,15 @@ struct EngineFailure: LocalizedError {
 }
 
 enum Engine {
-    static let environmentPath = ("~/Library/Application Support/Controller Toolkit/venv/bin/python3" as NSString).expandingTildeInPath
+    private static var supportDirectory: URL {
+        // Match Python's Path.home() so the launcher and setup use the same directory.
+        let home = ProcessInfo.processInfo.environment["HOME"] ?? NSHomeDirectory()
+        return URL(fileURLWithPath: home).appendingPathComponent("Library/Application Support/Controller Toolkit")
+    }
+
+    private static var environmentPath: String {
+        supportDirectory.appendingPathComponent("venv/bin/python3").path
+    }
 
     static var directory: URL {
         Bundle.main.bundleURL.appendingPathComponent("Contents/Resources/Engine", isDirectory: true)
@@ -64,8 +72,7 @@ enum Engine {
         let lock = directory.appendingPathComponent("requirements-lock.txt")
         guard let data = try? Data(contentsOf: lock) else { return nil }
         let hash = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
-        let root = ("~/Library/Application Support/Controller Toolkit/Runtimes" as NSString).expandingTildeInPath
-        let path = URL(fileURLWithPath: root).appendingPathComponent(hash)
+        let path = supportDirectory.appendingPathComponent("Runtimes").appendingPathComponent(hash)
         guard FileManager.default.fileExists(atPath: path.appendingPathComponent("ready").path) else { return nil }
         let python = path.appendingPathComponent("bin/python3").path
         return FileManager.default.isExecutableFile(atPath: python) ? python : nil

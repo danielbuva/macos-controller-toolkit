@@ -60,6 +60,7 @@ final class Workspace: ObservableObject {
 
     func reload() async {
         guard busy == nil else { return }
+        runtimeReady = Engine.managedInterpreter != nil
         busy = "Checking game files…"
         issue = nil
         defer { busy = nil }
