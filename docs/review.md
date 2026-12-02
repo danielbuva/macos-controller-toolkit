@@ -2,7 +2,7 @@
 
 ## In 30 seconds
 
-When a controller's right bumper pauses Hacktag, a successful Bluetooth connection tells you little about the action the game will receive. Watch a synthetic button press travel through the original and corrected routes. The two qualified Steam builds are Hacktag 14962835 and Cuphead 20241530. Both have automated file-level evidence. The three research entries explain why installation remains closed. [Mapping walkthrough](media/hacktag-mapping-walkthrough.mp4) · [Physical acceptance record](acceptance.md)
+When a controller's right bumper pauses Hacktag, a successful Bluetooth connection tells you little about the action the game will receive. Watch a synthetic button press travel through the original and corrected routes. The two qualified Steam builds are Hacktag 14962835 and Cuphead 20241530. Both have automated file-level evidence. The three research entries explain why installation stays disabled for the other games. [Mapping walkthrough](media/hacktag-mapping-walkthrough.mp4) · [Physical acceptance record](acceptance.md)
 
 ## In five minutes
 
@@ -13,7 +13,7 @@ From the source checkout, run the following on macOS or Linux with Python 3.11 o
 ./controller-kit demo --json
 ```
 
-Compare the results with the Hacktag case study. Two stored action tables must agree and ten managed input readers must reach Unity's named actions. The measured D-pad uses one-based axes 5 and 6. Follow a different constraint in the Cuphead recipe, where new profile IDs permit separate player assignments while preserving the shipped controller profiles. [Hacktag source and measurements](../toolkit/adapters/hacktag/README.md) · [Cuphead recipe](../toolkit/adapters/cuphead/data.json)
+Compare the results with the Hacktag case study. Two stored action tables must agree and ten managed input readers must reach Unity's named actions. The measured D-pad uses one-based axes 5 and 6. The Cuphead recipe solves a different problem: new profile IDs allow separate player assignments while the shipped controller profiles stay intact. [Hacktag source and measurements](../toolkit/adapters/hacktag/README.md) · [Cuphead recipe](../toolkit/adapters/cuphead/data.json)
 
 ## In 30 minutes
 

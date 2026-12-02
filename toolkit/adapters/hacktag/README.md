@@ -1,6 +1,6 @@
 # Hacktag and the Pause button
 
-On the Pro 3, the historical capture identifies the right bumper as physical button 8 and Start as 12. In Hacktag’s original files, Player 1 Pause is bound to `joystick 1 button 7`. Unity numbers these joystick buttons from zero. A player could press the right bumper and open the pause menu.
+On the Pro 3, the historical capture identifies the right bumper as physical button 8 and Start as 12. In Hacktag’s original files, Player 1 Pause is bound to `joystick 1 button 7`. Unity numbers joystick buttons from zero, so button 7 is the right bumper, and pressing it opened the pause menu.
 
 ## Tracing a button press
 

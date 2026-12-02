@@ -25,7 +25,7 @@ The engine holds both writer locks through readback.
 
 `toolkit/discovery.py` reads local Steam library folders and adjacent app manifests. It checks app ID, directory, download state and build ID. The service then compares the complete target set with registered SHA-256 values. The same storefront version can contain a local modification. A matching version label alone cannot authorize a write.
 
-Profiles use Bluetooth transport and numeric hardware IDs. The raw HID monitor reports hardware events. Hacktag explicitly assigns player slots to joystick indexes. Cuphead's Rewired records also have identity matching rules inside the game. The system monitor cannot determine which controller an external process assigns to player two. A human exercises both players to establish that result.
+Profiles use Bluetooth transport and numeric hardware IDs. The raw HID monitor reports hardware events. Hacktag explicitly assigns player slots to joystick indexes. Cuphead's Rewired records also have identity matching rules inside the game. The system monitor cannot determine which controller an external process assigns to player two. Only someone playing both slots can confirm it.
 
 ## Build and check boundaries
 
